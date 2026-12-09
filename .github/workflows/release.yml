@@ -18,3 +18,33 @@ jobs:
     secrets: inherit
     with:
       track: beta
+
+  github-release:
+    name: Publish GitHub release
+    needs: [ios, android]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download iOS IPA
+        uses: actions/download-artifact@v4
+        with:
+          name: ios-ipa
+          path: release-assets
+      - name: Download Android APK
+        uses: actions/download-artifact@v4
+        with:
+          name: android-apk
+          path: release-assets
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          test -s release-assets/Kourt-unsigned.ipa
+          test -s release-assets/app-release.apk
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" release-assets/Kourt-unsigned.ipa release-assets/app-release.apk --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" release-assets/Kourt-unsigned.ipa release-assets/app-release.apk --verify-tag --generate-notes --notes "The iOS IPA is unsigned and must be signed before installation."
+          fi

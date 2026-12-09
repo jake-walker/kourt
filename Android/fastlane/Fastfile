@@ -57,6 +57,21 @@ lane :assemble do
   # sh "your_script.sh"
 end
 
+desc "Assemble a signed, installable APK for the GitHub release"
+lane :assemble_apk do
+  gradle(
+    gradle_path: gradle_bin,
+    task: "assembleRelease",
+    print_command: false,
+    properties: {
+      "android.injected.signing.store.file" => ENV["ANDROID_SIGN_KEYSTORE_FILE"],
+      "android.injected.signing.store.password" => ENV["ANDROID_SIGN_KEYSTORE_PASSWORD"],
+      "android.injected.signing.key.alias" => ENV["ANDROID_SIGN_KEY_ALIAS"],
+      "android.injected.signing.key.password" => ENV["ANDROID_SIGN_KEY_PASSWORD"]
+    }
+  )
+end
+
 desc "Deploy Skip Android App to Google Play"
 lane :release do
   track = ENV["TRACK"] == "production" ? "production" : "alpha"
@@ -68,6 +83,7 @@ lane :release do
   end
 
   assemble
+  assemble_apk
 
   upload_to_play_store(
     track: track,
