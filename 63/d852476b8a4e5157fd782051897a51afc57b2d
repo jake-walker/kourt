@@ -1,0 +1,33 @@
+Android/fastlane/Fastfile
+  s_a13fdbd293b78b::t_964361111183b1 60-74,86
+.github/workflows/ios.yml
+  s_a13fdbd293b78b::t_964361111183b1 15,31-32,55-60
+  s_a13fdbd293b78b::t_f43e4d24bc27cf 53-54
+.github/workflows/release.yml
+  s_a13fdbd293b78b::t_f83d2a7ebfb831 42,49
+  s_a13fdbd293b78b::t_964361111183b1 21-41,43-48,50
+.github/workflows/android.yml
+  s_a13fdbd293b78b::t_964361111183b1 48-53
+Package.swift
+  s_a13fdbd293b78b::t_51dca176ab8e6c 14-15
+scripts/prepare_unsigned_ipa.sh
+  s_a13fdbd293b78b::t_080092b494d7e0 1-44
+Darwin/fastlane/Fastfile
+  s_a13fdbd293b78b::t_f43e4d24bc27cf 21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "63d852476b8a4e5157fd782051897a51afc57b2d",
+  "prompts": {},
+  "sessions": {
+    "s_a13fdbd293b78b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25bfa-6e57-7fb2-868c-c9e68b8cd718",
+        "model": "gpt-6-sol"
+      },
+      "human_author": "Jake Walker <hi@jakew.me>"
+    }
+  }
+}
