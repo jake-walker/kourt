@@ -11,8 +11,8 @@ let package = Package(
         .library(name: "KourtShared", targets: ["KourtShared"]),
     ],
     dependencies: [
-        .package(url: "https://source.skip.tools/skip.git", from: "1.9.2"),
-        .package(url: "https://source.skip.tools/skip-fuse-ui.git", from: "1.16.0"),
+        .package(url: "https://source.skip.tools/skip.git", from: "1.9.9"),
+        .package(url: "https://source.skip.tools/skip-fuse-ui.git", from: "1.18.2"),
         .package(url: "https://github.com/apple/swift-algorithms", from: "1.2.1"),
         .package(url: "https://github.com/maiyama18/LicensesPlugin.git", from: "0.2.0"),
     ],
