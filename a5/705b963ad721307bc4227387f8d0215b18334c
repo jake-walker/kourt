@@ -1,0 +1,19 @@
+Package.swift
+  s_a13fdbd293b78b::t_51dca176ab8e6c 14-15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "a5705b963ad721307bc4227387f8d0215b18334c",
+  "prompts": {},
+  "sessions": {
+    "s_a13fdbd293b78b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25bfa-6e57-7fb2-868c-c9e68b8cd718",
+        "model": "gpt-6-sol"
+      },
+      "human_author": "Jake Walker <hi@jakew.me>"
+    }
+  }
+}
